@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "./ui/Footer";
 import Header from "./ui/Header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Papa's Freezeria Customer Orders";
+const description =
+  "Find any Papa's Freezeria customer's order for Customer Cravings Returns. Filter by what they look like, or search by name.";
 
 export const metadata: Metadata = {
-  title: "Papa's Frezeria Customer Orders",
-  description:
-    "A filterable list of all of the customers and their orders from Papa's Freezeria",
+  metadataBase: new URL("https://papas-freezeria-customer-orders.vercel.app"),
+  title,
+  description,
+  // The preview image comes from app/opengraph-image.png.
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    siteName: title,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -27,9 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <Header />
         {children}
         <Footer />
